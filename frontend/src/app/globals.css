@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+:root {
+  --night: #0b241f;
+  --moss: #143a31;
+  --pearl: #eef2ea;
+  --gold: #d5b26e;
+}
+body {
+  background: var(--night);
+  color: var(--pearl);
+  font-family: var(--font-body), sans-serif;
+}
+h1,
+h2,
+.num {
+  font-family: var(--font-display), serif;
+}
+
+.shop {
+  max-width: 68rem;
+  margin: auto;
+  padding: 2rem 1.25rem;
+  display: grid;
+  gap: 2rem;
+  overflow: hidden;
+}
+.shop h1 {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 1;
+  grid-column: 1/-1;
+  text-align: center;
+}
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 24rem;
+  border: 1px solid #d5b26e66;
+  border-radius: 999px 999px 1.5rem 1.5rem;
+  background: var(--moss);
+}
+.glow {
+  position: absolute;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#d5b26e40, transparent 65%);
+  animation: breathe 6s ease-in-out infinite;
+}
+.shoe {
+  position: relative;
+  width: 85%;
+  animation: float 5s ease-in-out infinite;
+}
+.seal {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  width: 7rem;
+  fill: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  animation: spin 24s linear infinite;
+}
+
+.panel {
+  align-self: center;
+  text-align: center;
+}
+.panel h2 {
+  font-size: 2.8rem;
+}
+.stepper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+.num {
+  font-size: 3rem;
+  width: 3rem;
+}
+
+button {
+  cursor: pointer;
+  border-radius: 99px;
+  transition:
+    transform 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button:focus-visible {
+  outline: 2px solid var(--pearl);
+  outline-offset: 3px;
+}
+.round,
+.ghost {
+  border: 1px solid var(--gold);
+}
+.round {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.4rem;
+}
+.ghost {
+  padding: 0.6rem 1.2rem;
+}
+.round:hover:not(:disabled),
+.ghost:hover:not(:disabled) {
+  background: var(--gold);
+  color: var(--night);
+}
+.buy {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 1.1rem;
+  background: var(--gold);
+  color: var(--night);
+  font-weight: 600;
+}
+.buy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-101%);
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    #fff9 50%,
+    transparent 70%
+  );
+}
+.buy:hover:not(:disabled)::after {
+  transform: translateX(101%);
+  transition: transform 0.7s;
+}
+
+.receipt {
+  border: 1px dashed var(--gold);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  animation: rise 0.5s ease-out;
+}
+.proof {
+  grid-column: 1/-1;
+  border-top: 1px solid #d5b26e66;
+  padding-top: 1.5rem;
+  text-align: center;
+}
+.proof h2 {
+  font-size: 2rem;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.chip {
+  background: var(--moss);
+  border-radius: 99px;
+  padding: 0.3rem 0.9rem;
+  animation: rise 0.4s ease-out;
+}
+
+@media (min-width: 800px) {
+  .shop {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-14px) rotate(-2deg);
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.15);
+    opacity: 0.6;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
